@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #ffffff;
+    color: #1e2d14;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #e6ebe0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4b6b35;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  /* Clause highlight base */
+  .clause-highlight {
+    display: inline;
+    border-left: 3px solid transparent;
+    padding: 1px 2px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .clause-high {
+    background-color: #fee2e2;
+    border-left-color: #dc2626;
+  }
+  .clause-high:hover,
+  .clause-high.active {
+    background-color: #fecaca;
+    outline: 2px solid #dc2626;
+    outline-offset: 1px;
+  }
+  .clause-moderate {
+    background-color: #fef3c7;
+    border-left-color: #d97706;
+  }
+  .clause-moderate:hover,
+  .clause-moderate.active {
+    background-color: #fde68a;
+    outline: 2px solid #d97706;
+    outline-offset: 1px;
+  }
+  .clause-low {
+    background-color: #dcfce7;
+    border-left-color: #16a34a;
+  }
+  .clause-low:hover,
+  .clause-low.active {
+    background-color: #bbf7d0;
+    outline: 2px solid #16a34a;
+    outline-offset: 1px;
+  }
+
+  /* Glossary tooltip */
+  .glossary-term {
+    border-bottom: 1px dotted #4b6b35;
+    cursor: help;
+    position: relative;
+  }
+  .glossary-term:hover .glossary-tooltip {
+    display: block;
+  }
+  .glossary-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e2d14;
+    color: white;
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 220px;
+    z-index: 50;
+    white-space: normal;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .glossary-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1e2d14;
+  }
+
+  /* Pulse dots loader */
+  .pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #4b6b35;
+    animation: pulseDot 1.4s ease-in-out infinite;
+  }
+  .pulse-dot:nth-child(1) { animation-delay: 0s; }
+  .pulse-dot:nth-child(2) { animation-delay: 0.2s; }
+  .pulse-dot:nth-child(3) { animation-delay: 0.4s; }
+}
