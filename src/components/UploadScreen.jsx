@@ -54,7 +54,7 @@ export default function UploadScreen({ onAnalyze }) {
           </div>
           <span className="font-display font-bold text-army-900 text-lg">FORT</span>
         </div>
-        <span className="text-xs text-army-400 font-body hidden sm:block">Legal Document Risk Analyzer</span>
+        <span className="text-xs text-army-400 font-body hidden sm:block">A Legal Document Risk Analyzer</span>
       </nav>
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-12">
@@ -112,7 +112,7 @@ export default function UploadScreen({ onAnalyze }) {
 
           {/* Language Selector */}
           <div className="mt-5">
-            <p className="text-xs font-body font-medium text-army-500 mb-2 text-center">Analysis language</p>
+            <p className="text-xs font-body font-medium text-army-500 mb-2 text-center">Choose your analysis language</p>
             <div className="flex gap-2 flex-wrap justify-center">
               {LANGUAGES.map(l => (
                 <button
@@ -137,7 +137,7 @@ export default function UploadScreen({ onAnalyze }) {
             </button>
           )}
 
-          {/* Features */}
+          {/* Features 
           <div className="mt-12 grid grid-cols-3 gap-4 text-center">
             {[
               { icon: '🔒', label: 'Private', sub: 'Never stored' },
@@ -150,7 +150,7 @@ export default function UploadScreen({ onAnalyze }) {
                 <p className="text-xs font-body text-army-400">{f.sub}</p>
               </div>
             ))}
-          </div>
+          </div>*/}
         </div>
       </main>
 

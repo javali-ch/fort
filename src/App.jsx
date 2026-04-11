@@ -94,7 +94,7 @@ export default function App() {
           <div className="w-7 h-7 bg-army-500 rounded-lg flex items-center justify-center">
             <span className="font-display font-bold text-white text-xs">F</span>
           </div>
-          <span className="font-display font-bold text-army-900 hidden sm:block">FORT</span>
+          <span className="font-display text-xl font-bold text-army-900 hidden sm:block">FORT</span>
         </button>
 
         <div className="h-5 border-l border-army-200" />
@@ -123,14 +123,14 @@ export default function App() {
 
         {/* Gauge */}
         <div className="flex-shrink-0">
-          <RiskGauge score={overall_score} size={64} />
+          <RiskGauge score={overall_score} size={54} />
         </div>
 
         {/* Download */}
         <button
           onClick={handleDownload}
           disabled={downloading}
-          className="flex-shrink-0 flex items-center gap-1.5 bg-army-500 hover:bg-army-600 text-white text-xs font-body font-semibold px-3 py-2 rounded-lg transition-all disabled:opacity-60"
+          className="flex-shrink-0 flex items-center gap-1 bg-white hover:bg-army-600 text-army-600 text-xs font-body font-semibold px-3 py-2 rounded-lg transition-all disabled:opacity-60"
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
@@ -152,7 +152,7 @@ export default function App() {
             <span className="text-xs font-body font-semibold text-army-700 uppercase tracking-wide">Original Document</span>
             {/* Legend */}
             <div className="flex items-center gap-3 text-xs font-body text-army-500">
-              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-red-200 border-l-2 border-red-500 inline-block" />High</span>
+              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-red-200 border-l-2 border-red-500 inline-block" />Risky</span>
               <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-amber-100 border-l-2 border-amber-400 inline-block" />Review</span>
               <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-green-100 border-l-2 border-green-500 inline-block" />Safe</span>
             </div>
@@ -167,14 +167,14 @@ export default function App() {
         </div>
 
         {/* RIGHT — Analysis */}
-        <div className="w-1/2 flex flex-col">
+        <div className="w-1/2 flex flex-col p-5">
           {/* Summary strip */}
           {top_findings.length > 0 && (
             <div className="flex-shrink-0 bg-army-50 border-b border-army-100 px-4 py-3">
-              <p className="text-xs font-body font-semibold text-army-500 uppercase tracking-wide mb-1.5">Key Findings</p>
+              <p className="text-md font-body font-semibold text-semibold text-army-500 uppercase tracking-wide mb-1.5">Key Findings</p>
               <ul className="space-y-1">
                 {top_findings.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs font-body text-army-800">
+                  <li key={i} className="flex items-start gap-2 text-sm font-body text-army-800">
                     <span className="w-4 h-4 bg-army-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">{i + 1}</span>
                     {f}
                   </li>

@@ -2,10 +2,44 @@ import { useRef } from 'react'
 
 function fuzzyFind(text, quote) {
   if (!quote || !text) return -1
-  const idx = text.indexOf(quote)
+
+  // Normalize helper — collapses spaces, standardizes quotes
+  const norm = s => s
+    .replace(/\s+/g, ' ')
+    .replace(/[""]/g, '"')
+    .replace(/['']/g, "'")
+    .trim()
+
+  const normText = norm(text)
+  const normQuote = norm(quote)
+
+  // 1. Exact match on normalized
+  let idx = normText.indexOf(normQuote)
   if (idx !== -1) return idx
-  const short = quote.slice(0, 60).trim()
-  return short.length > 10 ? text.indexOf(short) : -1
+
+  // 2. Try decreasing prefix lengths
+  for (let len = Math.min(normQuote.length, 120); len >= 20; len -= 8) {
+    const slice = normQuote.slice(0, len)
+    idx = normText.indexOf(slice)
+    if (idx !== -1) return idx
+  }
+
+  // 3. Try middle chunk
+  const mid = normQuote.slice(15, 80).trim()
+  if (mid.length > 15) {
+    idx = normText.indexOf(mid)
+    if (idx !== -1) return idx
+  }
+
+  // 4. Try individual words run — find 5 consecutive words
+  const words = normQuote.split(' ').filter(w => w.length > 3)
+  for (let i = 0; i <= words.length - 5; i++) {
+    const chunk = words.slice(i, i + 5).join(' ')
+    idx = normText.indexOf(chunk)
+    if (idx !== -1) return idx
+  }
+
+  return -1
 }
 
 export default function DocumentViewer({ text, clauses, activeClause, onClauseClick, glossaryTerms }) {
@@ -52,7 +86,7 @@ export default function DocumentViewer({ text, clauses, activeClause, onClauseCl
   return (
     <div
       ref={containerRef}
-      className="h-full overflow-y-auto p-5 text-sm font-body text-army-900 leading-relaxed whitespace-pre-wrap break-words"
+      className="h-full overflow-y-auto p-10 text-sm font-body text-army-900 leading-relaxed whitespace-pre-wrap break-words"
     >
       {segments.map((seg, i) => {
         if (seg.type === 'text') return <span key={i}>{seg.content}</span>

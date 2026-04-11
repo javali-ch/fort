@@ -16,7 +16,7 @@ function RiskBar({ score, level }) {
 
   return (
     <div className="flex items-center gap-2 mt-1">
-      <div className={`flex-1 h-1.5 rounded-full ${bgColor}`}>
+      <div className={`w-32 h-1.5 rounded-full ${bgColor}`}>
         <div
           className={`h-full rounded-full ${color} transition-all duration-700`}
           style={{ width: `${score}%` }}
@@ -54,7 +54,7 @@ export default function ClauseCard({ clause, index, isActive, onClick }) {
       id={`clause-card-${index}`}
       onClick={handleClick}
       className={`
-        border-l-4 ${borderColor} bg-white rounded-r-lg
+         bg-white rounded-r-lg
         shadow-sm hover:shadow-md transition-all duration-200
         cursor-pointer animate-slide-up
         ${isActive ? 'ring-2 ring-army-500 ring-offset-1' : ''}
