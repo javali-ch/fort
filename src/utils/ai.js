@@ -14,7 +14,7 @@ IMPORTANT: Respond ONLY with valid JSON. No markdown, no preamble, no explanatio
 Return exactly this structure:
 {
   "document_type": "Rental Agreement | Employment Contract | NDA | Service Agreement | Loan Agreement | Other",
-  "overall_score": 0-100,
+  "overall_score": <calculated integer 0-100 based on weighted formula below>,
   "top_findings": ["finding 1 under 15 words", "finding 2 under 15 words", "finding 3 under 15 words"],
   "missing_clauses": ["clause name", "clause name"],
   "clauses": [
@@ -40,8 +40,19 @@ Risk scoring (higher = more risk):
 - Financial Exposure (25 pts): penalties, unlimited liability, hidden fees
 - Rights & Freedoms (25 pts): non-compete scope, IP ownership, termination rights
 
-Overall score: 40% red clause severity, 20% dealbreaker presence, 20% power balance, 20% missing clauses.
-
+Overall score rules - calculate precisely, never default to 60:
+- Weight 1: Average score of high risk clauses x 0.40
+- Weight 2: Trap types detected (each trap adds 5pts) x 0.20
+- Weight 3: Power imbalance across all clauses x 0.20
+- Weight 4: Number of missing standard clauses x 0.20
+- 0-30: Safe document
+- 31-50: Minor concerns
+- 51-69: Moderate risk
+- 70-85: High risk
+- 86-100: Dangerous, do not sign
+- If 3+ high risk clauses found: score MUST exceed 70
+- If all clauses low risk: score MUST be below 40
+- NEVER return 60 as a default
 Extract EVERY distinct clause. Be thorough. Use Indian legal context.`
 
 function buildPrompt(text, language) {

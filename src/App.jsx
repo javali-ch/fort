@@ -130,7 +130,7 @@ export default function App() {
         <button
           onClick={handleDownload}
           disabled={downloading}
-          className="flex-shrink-0 flex items-center gap-1 bg-white hover:bg-army-600 text-army-600 text-xs font-body font-semibold px-3 py-2 rounded-lg transition-all disabled:opacity-60"
+          className="flex-shrink-0 flex items-center gap-1 bg-white hover:bg-army-100 text-army-600 text-xs font-body font-semibold px-3 py-2 rounded-lg transition-all disabled:opacity-60"
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
@@ -138,8 +138,8 @@ export default function App() {
           {downloading ? 'Generating…' : 'PDF Report'}
         </button>
 
-        <button onClick={handleReset} className="text-army-400 hover:text-army-700 text-xs font-body flex-shrink-0 px-2">
-          ✕ New
+        <button onClick={handleReset} className="p-2 rounded-lg text-army-600 hover:bg-army-100 text-xs font-semibold font-body flex-shrink-0 px-2">
+          Open New Document
         </button>
       </header>
 
@@ -167,14 +167,14 @@ export default function App() {
         </div>
 
         {/* RIGHT — Analysis */}
-        <div className="w-1/2 flex flex-col p-5">
+        <div className="w-1/2 flex flex-col p-8">
           {/* Summary strip */}
           {top_findings.length > 0 && (
-            <div className="flex-shrink-0 bg-army-50 border-b border-army-100 px-4 py-3">
-              <p className="text-md font-body font-semibold text-semibold text-army-500 uppercase tracking-wide mb-1.5">Key Findings</p>
+            <div className="flex-shrink-0 bg-army-500 border-b border-army-100 px-4 py-3">
+              <p className="text-md font-body font-semibold text-semibold text-army-100 uppercase tracking-wide mb-1.5">Key Findings</p>
               <ul className="space-y-1">
                 {top_findings.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm font-body text-army-800">
+                  <li key={i} className="flex items-start gap-2 text-sm font-body text-army-100">
                     <span className="w-4 h-4 bg-army-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5">{i + 1}</span>
                     {f}
                   </li>

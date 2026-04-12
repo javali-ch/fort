@@ -54,10 +54,10 @@ export default function ClauseCard({ clause, index, isActive, onClick }) {
       id={`clause-card-${index}`}
       onClick={handleClick}
       className={`
-         bg-white rounded-r-lg
+         bg-white 
         shadow-sm hover:shadow-md transition-all duration-200
         cursor-pointer animate-slide-up
-        ${isActive ? 'ring-2 ring-army-500 ring-offset-1' : ''}
+        ${isActive ? '' : ''}
       `}
       style={{ animationDelay: `${index * 40}ms` }}
     >
@@ -65,15 +65,17 @@ export default function ClauseCard({ clause, index, isActive, onClick }) {
       <div className="px-4 py-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className={`text-xs px-2 py-0.5 rounded-full font-medium font-body ${pillColor}`}>
-                {clause_type}
-              </span>
+            <div className="flex items-center gap-7 flex-wrap">
               {trap_type && trap_type !== 'null' && (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-army-900 text-white font-body">
+                <span className="text-xs px-2 py-0.5 rounded-sm bg-army-500 text-white font-body">
                   {TRAP_LABELS[trap_type] || trap_type}
                 </span>
               )}
+              <span className={`text-xs px-2 py-0.5 rounded-sm font-medium font-body ${pillColor}`}>
+                {clause_type}
+              </span>
+              
+              <RiskBar score={risk_score} level={risk_level} />
             </div>
             <p className="mt-1.5 text-sm font-body text-army-900 leading-snug line-clamp-2">
               {plain_english}
@@ -83,7 +85,7 @@ export default function ClauseCard({ clause, index, isActive, onClick }) {
             {expanded ? '▲' : '▼'}
           </span>
         </div>
-        <RiskBar score={risk_score} level={risk_level} />
+        
       </div>
 
       {/* Expanded body */}
@@ -98,14 +100,14 @@ export default function ClauseCard({ clause, index, isActive, onClick }) {
           {exact_quote && (
             <div>
               <p className="text-xs font-semibold font-body text-army-500 uppercase tracking-wide mb-1">Original Clause</p>
-              <blockquote className="text-xs font-mono bg-army-50 border-l-2 border-army-300 pl-3 py-2 pr-2 text-army-700 rounded-r italic leading-relaxed">
+              <blockquote className="text-xs font-mono  border-l-2 border-army-300 pl-3 py-2 pr-2 text-army-700 rounded-sm italic leading-relaxed">
                 "{exact_quote.slice(0, 300)}{exact_quote.length > 300 ? '…' : ''}"
               </blockquote>
             </div>
           )}
           {negotiation_tip && (
-            <div className="bg-army-50 rounded-lg p-3 border border-army-100">
-              <p className="text-xs font-semibold font-body text-army-500 uppercase tracking-wide mb-1">💬 Negotiation Tip</p>
+            <div className={`${pillColor} rounded-lg p-3 border border-army-100`}>
+              <p className="text-xs font-semibold font-body text-army-500 uppercase tracking-wide mb-1">Negotiation Tip</p>
               <p className="text-sm font-body text-army-800 leading-relaxed">{negotiation_tip}</p>
             </div>
           )}

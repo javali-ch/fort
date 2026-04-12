@@ -86,7 +86,7 @@ export default function DocumentViewer({ text, clauses, activeClause, onClauseCl
   return (
     <div
       ref={containerRef}
-      className="h-full overflow-y-auto p-10 text-sm font-body text-army-900 leading-relaxed whitespace-pre-wrap break-words"
+      className="h-full overflow-y-auto p-12 text-sm font-body text-army-900 leading-relaxed whitespace-pre-wrap break-words text-justify"
     >
       {segments.map((seg, i) => {
         if (seg.type === 'text') return <span key={i}>{seg.content}</span>
